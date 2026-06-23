@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy 21st, Champion! ⚽🏆</title>
+    <!-- Import Dynamic Sports & Gaming Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #f3f4f6;
+            line-height: 1.4;
+            text-align: center;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            
+            /* LANDSCAPE 2D FULL FOOTBALL GROUND BACKGROUND */
+            background: 
+                /* Center Circle of Pitch */
+                radial-gradient(circle at 50% 50%, transparent 140px, rgba(255,255,255,0.25) 140px, rgba(255,255,255,0.25) 144px, transparent 145px),
+                /* Center Spot */
+                radial-gradient(circle at 50% 50%, #fff 10px, transparent 11px),
+                /* Halfway Line (Vertical for Landscape) */
+                linear-gradient(to right, transparent 49.8%, rgba(255,255,255,0.25) 49.8%, rgba(255,255,255,0.25) 50.2%, transparent 50.2%),
+                /* Top & Bottom Sideline Boundary Borders */
+                linear-gradient(to bottom, transparent 6%, rgba(255,255,255,0.2) 6%, rgba(255,255,255,0.2) 6.4%, transparent 6.4%, transparent 93.6%, rgba(255,255,255,0.2) 93.6%, rgba(255,255,255,0.2) 94%, transparent 94%),
+                /* Penalty Box Left (Argentina side) */
+                linear-gradient(to bottom, transparent 20%, rgba(255,255,255,0.25) 20%, rgba(255,255,255,0.25) 20.4%, transparent 20.4%, transparent 79.6%, rgba(255,255,255,0.25) 79.6%, rgba(255,255,255,0.25) 80%, transparent 80%),
+                linear-gradient(to right, transparent 15%, rgba(255,255,255,0.25) 15%, rgba(255,255,255,0.25) 15.4%, transparent 15.4%),
+                /* Penalty Box Right (Spain side) */
+                linear-gradient(to left, transparent 15%, rgba(255,255,255,0.25) 15%, rgba(255,255,255,0.25) 15.4%, transparent 15.4%),
+                /* Stadium Light Shadows/Atmosphere overlay */
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12), transparent 70%),
+                radial-gradient(circle at 0% 0%, rgba(0, 191, 255, 0.25), transparent 45%),
+                radial-gradient(circle at 100% 0%, rgba(0, 191, 255, 0.25), transparent 45%),
+                /* Alternating Lawn Grass Mower Patterns Mapped Horizontally */
+                linear-gradient(to right, 
+                    #14532d 0%, #14532d 8%, 
+                    #166534 8%, #166534 16%,
+                    #14532d 16%, #14532d 24%, 
+                    #166534 24%, #166534 32%,
+                    #14532d 32%, #14532d 40%, 
+                    #166534 40%, #166534 48%,
+                    #14532d 48%, #14532d 56%, 
+                    #166534 56%, #166534 64%,
+                    #14532d 64%, #14532d 72%, 
+                    #166534 72%, #166534 80%,
+                    #14532d 80%, #14532d 88%, 
+                    #166534 88%, #166534 96%,
+                    #14532d 96%, #14532d 100%
+                );
+        }
+
+        /* Adjusting specific penalty line breaks for left/right boxes */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 20%; left: 0; width: 15%; height: 60%;
+            border: 3px solid rgba(255,255,255,0.25);
+            border-left: none;
+            pointer-events: none;
+        }
+        body::after {
+            content: '';
+            position: absolute;
+            top: 20%; right: 0; width: 15%; height: 60%;
+            border: 3px solid rgba(255,255,255,0.25);
+            border-right: none;
+            pointer-events: none;
+        }
+
+        /* --- STADIUM ENTRANCE TUNNEL GATES --- */
+        .curtain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 999;
+            display: flex;
+            pointer-events: none;
+        }
+        .curtain {
+            width: 50%;
+            height: 100%;
+            background: #111827;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 20px 20px;
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.95);
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+            pointer-events: auto;
+        }
+        .curtain.left {
+            transform-origin: left;
+            border-right: 4px solid #00bfff;
+        }
+        .curtain.right {
+            transform-origin: right;
+            border-left: 4px solid #22c55e;
+        }
+        .curtain-container.open .curtain.left {
+            transform: translateX(-100%);
+        }
+        .curtain-container.open .curtain.right {
+            transform: translateX(100%);
+        }
+        
+        /* Kick-off Button */
+        .start-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            background: linear-gradient(135deg, #00bfff, #1e90ff);
+            color: #fff;
+            border: 4px solid #fff;
+            padding: 18px 45px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(0, 191, 255, 0.6), 0 8px 0 #104e8b;
+            transition: all 0.2s ease;
+            pointer-events: auto;
+        }
+        .start-btn:hover {
+            transform: translate(-50%, -55%) scale(1.05);
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            box-shadow: 0 0 40px rgba(34, 197, 94, 0.6);
+        }
+
+        /* --- STADIUM FLOODLIGHTS ROOF SECTION --- */
+        .stadium-lights-roof {
+            width: 100%;
+            background: #0f172a;
+            padding: 8px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            border-bottom: 4px solid #1e293b;
+            position: relative;
+            z-index: 10;
+        }
+        .light-panel {
+            display: flex;
+            gap: 5px;
+            background: #1e293b;
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 2px solid #334155;
+        }
+        .bulb {
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px 4px #fff, 0 0 25px 8px rgba(0, 191, 255, 0.6);
+        }
+
+        /* --- POP-UP MODAL (Intro & Player Messages) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(7, 11, 22, 0.92);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: #111827;
+            border: 3px solid #22c55e;
+            padding: 30px 25px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(34, 197, 94, 0.4);
+            max-width: 460px;
+            width: 85%;
+            transform: scale(0.6);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-overlay.show .modal-content {
+            transform: scale(1);
+        }
+        .modal-content h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+        }
+        .modal-content p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+        .close-btn {
+            background: linear-gradient(135deg, #00bfff, #1e90ff);
+            color: white;
+            font-family: 'Oswald', sans-serif;
+            font-weight: bold;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 5px 25px rgba(0, 191, 255, 0.4);
+        }
+
+        .player-modal .modal-content {
+            border-color: #ffd700;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.3);
+        }
+
+        /* --- LIVE MATCH TICKER TAPE --- */
+        .ticker-wrap {
+            width: 100%;
+            background: #22c55e;
+            overflow: hidden;
+            padding: 5px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 5;
+        }
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 1rem;
+            color: #0f172a;
+            animation: marquee 22s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            padding: 15px 20px 5px 20px;
+            position: relative;
+            z-index: 5;
+        }
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            color: #fff;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+        h1 span.highlight {
+            color: #ffd700;
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+        }
+        .subtitle {
+            font-size: 1rem;
+            color: #f8fafc;
+            font-weight: bold;
+            margin-top: 3px;
+            display: inline-block;
+            background: rgba(15, 23, 42, 0.85);
+            padding: 4px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- FIELD INTERACTIVE LAYER MATRIX --- */
+        .action-pitch-field {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .tactical-player {
+            position: absolute;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            user-select: none;
+            pointer-events: auto;
+        }
+        .tactical-player:hover {
+            transform: scale(1.3) rotate(5deg);
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+        .tactical-player span {
+            font-size: 0.55rem;
+            font-family: 'Montserrat', sans-serif;
+            display: block;
+            margin-top: -3px;
+        }
+
+        /* Team Spain Custom Kits */
+        .kit-spain {
+            background: #C60B1E;
+            color: #F1BF00;
+            border: 2.5px solid #F1BF00;
+        }
+        /* Team Argentina Custom Kits */
+        .kit-argentina {
+            background: linear-gradient(to right, #74ACDF 33%, #FFF 33%, #FFF 66%, #74ACDF 66%);
+            color: #111827;
+            border: 2.5px solid #74ACDF;
+        }
+
+        /* --- LANDSCAPE COORDINATES MATRIX (Argentina Left vs Spain Right) --- */
+        /* Argentina Left Side Attacking Structure */
+        .arg-gk    { top: 48%; left: 4%;  transform: translateY(-50%); }
+        .arg-def-l { top: 22%; left: 16%; }
+        .arg-def-r { top: 74%; left: 16%; transform: translateY(-100%); }
+        .arg-mid-l { top: 30%; left: 32%; }
+        .arg-mid-r { top: 66%; left: 32%; transform: translateY(-50%); }
+        .arg-att-c { top: 48%; left: 42%; transform: translateY(-50%); }
+
+        /* Spain Right Side Defending Structure */
+        .esp-att-l { top: 25%; left: 56%; }
+        .esp-att-r { top: 70%; left: 56%; transform: translateY(-100%); }
+        .esp-mid    { top: 48%; left: 66%; transform: translateY(-50%); }
+        .esp-def-l { top: 25%; left: 80%; }
+        .esp-def-r { top: 70%; left: 80%; transform: translateY(-100%); }
+        .esp-gk    { top: 48%; left: 92%; transform: translateY(-50%); }
+
+        /* Bottom spacer for layout balance */
+        .footer-buffer {
+            height: 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        @media (max-width: 768px) or (max-height: 500px) {
+            h1 { font-size: 1.8rem; }
+            .subtitle { font-size: 0.8rem; }
+            .tactical-player { width: 44px; height: 44px; font-size: 0.8rem; }
+            .tactical-player span { font-size: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stadium Gate Tunnel Overlay -->
+    <div class="curtain-container" id="curtainWrapper">
+        <div class="curtain left"></div>
+        <button class="start-btn" id="startBtn" onclick="openCurtains()">💨 KICK OFF MATCH</button>
+        <div class="curtain right"></div>
+    </div>
+
+    <!-- Match Day Introduction Modal -->
+    <div class="modal-overlay" id="birthdayModal">
+        <div class="modal-content">
+            <h2>🚨 AGE 21: LINE-UP UNLOCKED 🚨</h2>
+            <p>Happy Birthday to the undisputed GOAT 🐐 of my heart! The tactical board is set, the stadium lights are blinding, and you are in the starting line-up. Let's play!</p>
+            <button class="close-btn" onclick="closeModal('birthdayModal')">Enter Pitch ⚽❤️</button>
+        </div>
+    </div>
+
+    <!-- Interactive Player Popup Message Modal -->
+    <div class="modal-overlay player-modal" id="playerModal">
+        <div class="modal-content">
+            <h2 id="modalPlayerTitle">SQUAD UPDATE</h2>
+            <p id="modalPlayerMessage">Tactical note loaded.</p>
+            <button class="close-btn" onclick="closeModal('playerModal')">Resume Match 🏃‍♂️</button>
+        </div>
+    </div>
+
+    <div>
+        <!-- Stadium Floodlight Bar Roof -->
+        <div class="stadium-lights-roof">
+            <div class="light-panel"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
+            <div class="light-panel"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
+            <div class="light-panel"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
+            <div class="light-panel"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
+        </div>
+
+        <!-- Live Broadcast Ticker Tape -->
+        <div class="ticker-wrap">
+            <div class="ticker">
+                🏆 LINE-UP ANNOUNCED: AGE 21 IS AN ABSOLUTE STARTER 🏆 HAPPY BIRTHDAY TO THE GOAT ✨ LETHAL FINISHING LIKE MESSI 🎯 MASTERCLASS VISION LIKE DE BRUYNE 👑 99 RATING UNLOCKED 🎉
+            </div>
+        </div>
+
+        <!-- Main Broadcast Header -->
+        <header>
+            <h1>HAPPY  BIRTHDAY! 🥂</h1>
+            
+        </header>
+    </div>
+
+    <!-- FULLSCREEN FIELD INTERACTIVE LAYERS -->
+    <div class="action-pitch-field">
+        <!-- Team Argentina Squad (Attacking from Left) -->
+        <div class="tactical-player kit-argentina arg-gk" onclick="triggerPlayerPopup('ARGENTINA GK', 'You look so good it's almost unfair; the referee should check you for a technical foul.')">1<span>GK</span></div>
+        <div class="tactical-player kit-argentina arg-def-l" onclick="triggerPlayerPopup('ARGENTINA [DF]', 'You’re my favorite marquee signing; life got so much better when you joined my team.')">3<span>CB</span></div>
+        <div class="tactical-player kit-argentina arg-def-r" onclick="triggerPlayerPopup('ARGENTINA [DF]', 'Happy 21st! You look absolutely spectacular out on this pitch today! ')">21<span>CB</span></div>
+        <div class="tactical-player kit-argentina arg-mid-l" onclick="triggerPlayerPopup('ARGENTINA [MF]', 'You provide the perfect assist whenever I need it most. ')">7<span>LCM</span></div>
+        <div class="tactical-player kit-argentina arg-mid-r" onclick="triggerPlayerPopup('ARGENTINA [MF]', 'Cheers to 21 brilliant years of being an elite, world-class human! 🥂')">11<span>RCM</span></div>
+        <div class="tactical-player kit-argentina arg-gk" onclick="triggerPlayerPopup('ARGENTINA GK', 'You look so good it\'s almost unfair; the referee should check you for a technical foul.')">1<span>GK</span></div>
+
+        <!-- Team Spain Squad (Defending on Right) -->
+        <div class="tactical-player kit-spain esp-att-l" onclick="triggerPlayerPopup('SPAIN [FW]', 'Meeting you was the greatest counter-attack play of my life ')">11<span>LW</span></div>
+        <div class="tactical-player kit-spain esp-att-r" onclick="triggerPlayerPopup('SPAIN [FW]', 'Spending time with you is an absolute tactical masterclass! ')">7<span>RW</span></div>
+        <div class="tactical-player kit-spain esp-mid" onclick="triggerPlayerPopup('SPAIN [MF]', 'I was playing a solid defensive game until you completely bypassed my midfield.')">6<span>CM</span></div>
+        <div class="tactical-player kit-spain esp-def-l" onclick="triggerPlayerPopup('SPAIN [DF]', 'Stealing your heart was my favorite counter-attack play! ❤️')">14<span>LB</span></div>
+        <div class="tactical-player kit-spain esp-def-r" onclick="triggerPlayerPopup('SPAIN [DF]', 'You are an absolute lethal finisher when it comes to making me smile.')">4<span>RB</span></div>
+        <div class="tactical-player kit-spain esp-gk" onclick="triggerPlayerPopup('SPAIN GK', 'You\'re my clean sheet—with you, all the worries of the world just disappear.')">1<span>GK</span></div>
+    </div>
+
+    <!-- Layout Spacing Pad -->
+    <div class="footer-buffer"></div>
+
+    <script>
+        function openCurtains() {
+            document.getElementById("curtainWrapper").classList.add("open");
+            document.getElementById("startBtn").style.display = "none";
+            
+            setTimeout(function() {
+                document.getElementById("birthdayModal").classList.add("show");
+            }, 1000);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove("show");
+            
+            if(modalId === "birthdayModal") {
+                setTimeout(function() {
+                    document.getElementById("curtainWrapper").style.display = "none";
+                }, 500);
+            }
+        }
+
+        // Tactical Engine to handle Custom Player Pop-ups
+        function triggerPlayerPopup(playerTitle, loveMessage) {
+            document.getElementById("modalPlayerTitle").innerHTML = `🎙️ TRANSMISSION: ${playerTitle}`;
+            document.getElementById("modalPlayerMessage").innerText = loveMessage;
+            document.getElementById("playerModal").classList.add("show");
+        }
+    </script>
+
+</body>
+</html>
